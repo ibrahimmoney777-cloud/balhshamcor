@@ -1,7 +1,19 @@
 const $=s=>document.querySelector(s), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 $('#menu').onclick=()=>$('#links').classList.toggle('open');
 $('#links').onclick=()=>$('#links').classList.remove('open');
-for(let i=1;i<=7;i++){const m=el('img');m.src=`img/p${i}.webp`;m.alt='بلح شام مقرمش';m.loading='lazy';$(i<=4?'.slides':'.grid').append(m)}
+for (let i = 1; i <= 7; i++) {
+  const m = el('img');
+  m.src = `./img/p${i}.webp`;
+  m.alt = 'بلح شام مقرمش';
+  m.loading = 'lazy';
+
+  m.onerror = () => {
+    console.error(`Image not found: img/p${i}.webp`);
+    m.alt = `تعذر تحميل الصورة p${i}.webp`;
+  };
+
+  $(i <= 4 ? '.slides' : '.grid').append(m);
+}
 document.addEventListener('click',e=>{if(e.target.matches('.slides img,.grid img')){$('dialog img').src=e.target.src;$('dialog').showModal()}});
 $('dialog').onclick=()=>$('dialog').close();
 // Testimonials: [question, [replies], time]. To add an approved review: ['', ['the review'], ''],
